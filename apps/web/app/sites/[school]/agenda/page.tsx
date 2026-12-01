@@ -1,3 +1,4 @@
+import { School1416PreliminarySchedule } from "@/components/school-1416-preliminary-schedule";
 import { MechvariumMothersSchedule } from "@/components/mechvarium-mothers-schedule";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -101,6 +102,8 @@ export default async function SchoolAgendaPage({ params }: Props) {
       <RememberSchoolOnVisit slug={school.slug} name={school.name} />
 
       {school.slug === "bm-base-moscow" && <MechvariumMothersSchedule />}
+
+      {school.slug === "school-1416" && <School1416PreliminarySchedule />}
 
       <LiveAgenda
         baseQuests={quests}

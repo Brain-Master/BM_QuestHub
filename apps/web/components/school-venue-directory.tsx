@@ -1,3 +1,4 @@
+import { School1416PreliminarySchedule } from "@/components/school-1416-preliminary-schedule";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Camera, GraduationCap, MapPin } from "lucide-react";
@@ -47,6 +48,7 @@ export function SchoolVenueDirectory() {
           <p className="mt-4 max-w-prose text-sm leading-relaxed text-slate-200 sm:text-base">{school.description}</p>
           <p className="mt-5 rounded-xl border border-cyan-200/20 bg-cyan-100/10 px-4 py-3 text-sm font-medium text-cyan-50">{school.scheduleStatus}</p>
           <nav aria-label="Разделы площадки" className="mt-5 flex flex-wrap gap-2">
+            <a href="#school-1416-schedule" className={cn(buttonVariants(), "min-h-11")}>Расписание ШМИ‑1</a>
             <a href="#school-buildings" className={cn(buttonVariants(), "min-h-11")}>Корпуса и карта</a>
             <a href="#school-photos" className={cn(buttonVariants({ variant: "outline" }), "min-h-11 bg-black/15")}>Фото</a>
             <a href="#school-contacts" className={cn(buttonVariants({ variant: "outline" }), "min-h-11 bg-black/15")}>Контакты</a>
@@ -62,12 +64,14 @@ export function SchoolVenueDirectory() {
         </figure>
       </section>
 
+      <School1416PreliminarySchedule />
+
       <section id="school-buildings" className={cn(panel, "mt-6 scroll-mt-24")} aria-labelledby="school-buildings-title">
         <h2 id="school-buildings-title" className="flex items-center gap-2 font-heading text-2xl font-semibold">
           <MapPin className="size-6 shrink-0 text-primary" aria-hidden /> Корпуса школы
         </h2>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-          Эти адреса опубликованы школой. Адрес занятий BrainMaster появится вместе с расписанием.
+          Эти адреса опубликованы школой. Предварительное расписание занятий BrainMaster указано выше.
         </p>
         <div className="mt-5 grid gap-5 lg:grid-cols-[1.12fr_1fr]">
           <ul className="grid gap-2 sm:grid-cols-2">
