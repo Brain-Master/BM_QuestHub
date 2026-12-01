@@ -1,3 +1,4 @@
+import { School1416PreliminarySchedule } from "@/components/school-1416-preliminary-schedule";
 import { MechvariumMothersSchedule } from "@/components/mechvarium-mothers-schedule";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -486,6 +487,7 @@ export default async function SchoolPage({ params }: Props) {
         </div>
 
         {school.slug === "bm-base-moscow" && <MechvariumMothersSchedule />}
+        {school.slug === "school-1416" && <School1416PreliminarySchedule />}
 
         <Suspense fallback={null}>
           <LiveAgenda
