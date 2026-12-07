@@ -39,15 +39,3 @@ export const school1416 = {
     { url: media + "/school-entrance.webp", alt: "Фасад школьного здания и лестница у входа", caption: "Школьное здание · из официального альбома" },
   ],
 };
-
-export const school1416Venue = {
-  slug: school1416.slug,
-  schoolScopeSlug: school1416.slug,
-  preliminaryVenue: true,
-  name: school1416.name,
-  address: "Корпус занятий уточняется",
-  metro: school1416.metro,
-  district: school1416.district,
-  logoUrl: school1416.logoUrl,
-  contactNote: school1416.scheduleStatus,
-} as const;

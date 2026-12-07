@@ -1,7 +1,7 @@
 {
   "version": 1,
   "asOf": "2026-09-08",
-  "sourceSha256": "69b98107c8603394d147df44ad30c13530879cc3842d191f1eecb236cca2a6cb",
+  "sourceSha256": "417ba2d04cc28eb911a50cc572932ceb8191e1edb756b023424cca06eff5f1f0",
   "locations": [
     {
       "id": "LOC-001",
@@ -86,6 +86,12 @@
       "school": "Школа № 1539",
       "address": "г. Москва, вн.тер. м.о. Алексеевский, Маломосковская ул., д. 7",
       "metro": "Алексеевская"
+    },
+    {
+      "id": "LOC-015",
+      "school": "Школа № 1416 «Лианозово»",
+      "address": "г. Москва, Новгородская ул., д. 12",
+      "metro": "Алтуфьево"
     }
   ],
   "groups": [
@@ -2947,6 +2953,118 @@
         }
       ],
       "link": "https://www.mos.ru/pgu2/activity/card/1103630",
+      "linkKind": "card",
+      "limitedSource": false
+    },
+    {
+      "id": "К4387-26",
+      "groupCode": "К4387-26",
+      "listingId": "2605377",
+      "programme": "shmi",
+      "title": "Группа 1. Любченко М.В. ул. Новгородская, д. 12",
+      "locationId": "LOC-015",
+      "teacher": "Ащаулов Артем Викторович",
+      "status": "open",
+      "totalSeats": 12,
+      "freeSeats": 12,
+      "ageMin": 6,
+      "ageMax": 13,
+      "lessonPrice": 1000,
+      "coursePrice": 24000,
+      "courseStart": "2026-12-10",
+      "courseEnd": "2027-05-27",
+      "slots": [
+        {
+          "weekday": "Четверг",
+          "start": "13:45",
+          "end": "14:30"
+        }
+      ],
+      "link": "https://www.mos.ru/pgu2/activity/card/1108151",
+      "linkKind": "card",
+      "limitedSource": false
+    },
+    {
+      "id": "К4388-26",
+      "groupCode": "К4388-26",
+      "listingId": "2605377",
+      "programme": "shmi",
+      "title": "Группа 2. Любченко М.В. ул. Новгородская, д. 12",
+      "locationId": "LOC-015",
+      "teacher": "Ащаулов Артем Викторович",
+      "status": "open",
+      "totalSeats": 12,
+      "freeSeats": 12,
+      "ageMin": 6,
+      "ageMax": 13,
+      "lessonPrice": 1000,
+      "coursePrice": 24000,
+      "courseStart": "2026-12-10",
+      "courseEnd": "2027-05-27",
+      "slots": [
+        {
+          "weekday": "Четверг",
+          "start": "14:40",
+          "end": "15:25"
+        }
+      ],
+      "link": "https://www.mos.ru/pgu2/activity/card/1108153",
+      "linkKind": "card",
+      "limitedSource": false
+    },
+    {
+      "id": "К4389-26",
+      "groupCode": "К4389-26",
+      "listingId": "2605377",
+      "programme": "shmi",
+      "title": "Группа 3. Любченко М.В. ул. Новгородская, д. 12",
+      "locationId": "LOC-015",
+      "teacher": "Ащаулов Артем Викторович",
+      "status": "open",
+      "totalSeats": 12,
+      "freeSeats": 12,
+      "ageMin": 6,
+      "ageMax": 13,
+      "lessonPrice": 1000,
+      "coursePrice": 24000,
+      "courseStart": "2026-12-10",
+      "courseEnd": "2027-05-27",
+      "slots": [
+        {
+          "weekday": "Четверг",
+          "start": "15:35",
+          "end": "16:20"
+        }
+      ],
+      "link": "https://www.mos.ru/pgu2/activity/card/1108156",
+      "linkKind": "card",
+      "limitedSource": false
+    },
+    {
+      "id": "К4390-26",
+      "groupCode": "К4390-26",
+      "listingId": "2605377",
+      "programme": "shmi",
+      "title": "Группа 4. Любченко М.В. ул. Новгородская, д. 12",
+      "locationId": "LOC-015",
+      "teacher": "Ащаулов Артем Викторович",
+      "status": "open",
+      "totalSeats": 12,
+      "freeSeats": 12,
+      "ageMin": 6,
+      "ageMax": 13,
+      "lessonPrice": 1000,
+      "coursePrice": 24000,
+      "courseStart": "2026-12-10",
+      "courseEnd": "2027-05-27",
+      "slots": [
+        {
+          "weekday": "Четверг",
+          "start": "16:30",
+          "end": "17:15"
+        }
+      ],
+      "link": "https://www.mos.ru/pgu2/activity/card/1108157",
       "linkKind": "card",
       "limitedSource": false
     }
