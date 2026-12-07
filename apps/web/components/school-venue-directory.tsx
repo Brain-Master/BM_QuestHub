@@ -71,7 +71,7 @@ export function SchoolVenueDirectory() {
           <MapPin className="size-6 shrink-0 text-primary" aria-hidden /> Корпуса школы
         </h2>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-          Эти адреса опубликованы школой. Предварительное расписание занятий BrainMaster указано выше.
+          Эти адреса опубликованы школой. Расписание занятий BrainMaster указано выше.
         </p>
         <div className="mt-5 grid gap-5 lg:grid-cols-[1.12fr_1fr]">
           <ul className="grid gap-2 sm:grid-cols-2">
