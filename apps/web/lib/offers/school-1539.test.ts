@@ -15,7 +15,7 @@ test('school1539 contains eight exact groups, owner teacher, source identities a
  for(const [i,g] of addition.groups.entries()){
   const o=rows.find(o=>o.id==='year:'+g.groupCode);assert.ok(o);assert.equal(o.annual!.studyYear,1);assert.equal(o.annual!.teacher,'Тихомирова Марина Дмитриевна');assert.equal(o.annual!.teacherSourceConflict,true);assert.equal(registry.groups[g.groupCode].teacher,'Варфоломеева Алина Александровна');assert.equal(o.annual!.listingId,g.listingId);assert.equal(o.mosBookingUrl,g.link);assert.deepEqual(o.weeklySlots,[{weekday:'Пятница',start:`${14+i}:30`,end:`${15+i}:29`}]);assert.equal(o.startDate,'2026-12-01');assert.equal(o.endDate,'2027-05-31');assert.equal(o.annual!.ageMin,6);assert.equal(o.annual!.ageMax,14);assert.equal(o.annual!.totalSeats,15);assert.equal(o.annual!.freeSeats,15);assert.equal(o.annual!.lessonPrice,1000);assert.equal(o.annual!.coursePrice,24000);assert.ok(o.scheduleCard!.description.includes(i===3?'31.01.2027':'28.02.2027'));assert.equal(getScheduleBookingMode(o,'Идёт набор').kind,'mos');
  }
- assert.equal(registry.expectedGroups,102);assert.equal(all.reduce((n,o)=>n+(o.annual?.legacyReservation?.places??0),0),51);
+ assert.equal(registry.expectedGroups,106);assert.equal(all.reduce((n,o)=>n+(o.annual?.legacyReservation?.places??0),0),51);
  assert.equal(reviewedTeacher('school-1539',1,'UNKNOWN'),undefined);assert.equal(reviewedStudyYear('school-1539','UNKNOWN'),undefined);
 });
 test('school1539 exact campus photo, map and public profile are present without adding another school building',()=>{

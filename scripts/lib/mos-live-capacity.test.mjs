@@ -49,7 +49,35 @@ test('HTTP entrypoint rejects spoofed timer regardless of enabled env',async()=>
 test('preliminary camps are skipped; official nonannual camps report unsupported without changing annual reads',async()=>{
  const before=JSON.stringify(snapshot);let calls=0;
  const result=await refreshMosAvailability(snapshot,registry.groups,undefined,{now:()=>new Date('2026-10-06T10:00:00Z'),fetchCard:async()=>{calls++;throw Error('MOS_TEST_UNAVAILABLE');}});
- assert.equal(result.expected,88);assert.equal(calls,80);assert.deepEqual(result.errors.filter(e=>e.code==='MOS_LEGACY_SOURCE_UNSUPPORTED').map(e=>e.offerId).sort(),['autumn-2026-17-hydraulics','autumn-2026-2044-dmitrovskoe-165e-k6','autumn-2026-2044-dmitrovskoe-169b','autumn-2026-2103','autumn-2026-937','autumn-2026-ekt','autumn-2026-ekt-chertanovskaya','autumn-2026-ekt-odesskaya']);assert.ok(result.errors.filter(e=>e.code!=='MOS_LEGACY_SOURCE_UNSUPPORTED').every(e=>e.offerId.startsWith('year:')));assert.equal(JSON.stringify(snapshot),before);
+ assert.equal(result.expected,92);assert.equal(calls,84);assert.deepEqual(result.errors.filter(e=>e.code==='MOS_LEGACY_SOURCE_UNSUPPORTED').map(e=>e.offerId).sort(),['autumn-2026-17-hydraulics','autumn-2026-2044-dmitrovskoe-165e-k6','autumn-2026-2044-dmitrovskoe-169b','autumn-2026-2103','autumn-2026-937','autumn-2026-ekt','autumn-2026-ekt-chertanovskaya','autumn-2026-ekt-odesskaya']);assert.ok(result.errors.filter(e=>e.code!=='MOS_LEGACY_SOURCE_UNSUPPORTED').every(e=>e.offerId.startsWith('year:')));assert.equal(JSON.stringify(snapshot),before);
+});
+
+test('1416 groups sharing a listing update independently by direct card and group code', async () => {
+  const offers = snapshot.offersByQuest.shmi.filter(row => row.venueSlug === 'school-1416');
+  assert.equal(offers.length, 4);
+  const cards = new Map([
+    ['1108151', { code: 'К4387-26', free: 11 }],
+    ['1108153', { code: 'К4388-26', free: 7 }],
+    ['1108156', { code: 'К4389-26', free: 2 }],
+    ['1108157', { code: 'К4390-26', free: 0 }],
+  ]);
+  const source = { ...snapshot, offersByQuest: { shmi: offers } };
+  const original = JSON.stringify(source);
+  const result = await refreshMosAvailability(source, registry.groups, undefined, {
+    now: () => new Date('2026-12-07T07:30:00Z'),
+    fetchCard: async (id, expected) => {
+      const row = cards.get(id);
+      assert.equal(expected.groupCode, row.code);
+      assert.equal(expected.listingId, '2605377');
+      return { ...registry.groups[row.code], freeSeats: row.free };
+    },
+  });
+  assert.equal(result.verified, 4);
+  for (const { code, free } of cards.values()) {
+    assert.equal(result.entries['year:' + code].availability.freeSeats, free);
+    assert.equal(result.entries['year:' + code].availability.totalSeats, 12);
+  }
+  assert.equal(JSON.stringify(source), original);
 });
 
 function fixture(count=6){

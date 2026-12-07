@@ -1,4 +1,3 @@
-import { School1416PreliminarySchedule } from "@/components/school-1416-preliminary-schedule";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Camera, GraduationCap, MapPin } from "lucide-react";
@@ -28,7 +27,7 @@ map.searchParams.set("pt", map.searchParams.getAll("pt").join("~"));
 const panel = "rounded-3xl border border-white/10 bg-card/65 p-5 sm:p-7";
 const external = "inline-flex min-h-11 items-center gap-1.5 text-primary underline underline-offset-4";
 
-export function SchoolVenueDirectory() {
+export function SchoolVenueDirectory({ schedule }: { schedule: React.ReactNode }) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-9">
       <Link href="/sites/" className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
@@ -64,7 +63,9 @@ export function SchoolVenueDirectory() {
         </figure>
       </section>
 
-      <School1416PreliminarySchedule />
+      <section id="school-1416-schedule" className="mt-6 scroll-mt-24" aria-label="Расписание ШМИ‑1">
+        {schedule}
+      </section>
 
       <section id="school-buildings" className={cn(panel, "mt-6 scroll-mt-24")} aria-labelledby="school-buildings-title">
         <h2 id="school-buildings-title" className="flex items-center gap-2 font-heading text-2xl font-semibold">

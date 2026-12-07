@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-26T00:00:00.000Z",
+  "generatedAt": "2026-12-07T07:17:03.437Z",
   "source": "annual-csv-integration",
   "integrity": {
-    "contentHash": "sha256:231161a7cf544471297c0da786add4400fb8a6c02cb60820d57c1c47ab48b233"
+    "contentHash": "sha256:e06ed461d12a98ddeb5bf5336b936d80b2edba3a2e6f07a3b26e6313fcd0ebe8"
   },
   "venues": [
     {
@@ -30,6 +30,32 @@
       "photos": [],
       "listedOnSites": true,
       "schoolScopeSlug": "mduc-ekt"
+    },
+    {
+      "slug": "school-1416",
+      "name": "Школа № 1416 «Лианозово»",
+      "displayName": "Школа № 1416 «Лианозово»",
+      "type": "school",
+      "address": "Новгородская ул., 12",
+      "metro": "Алтуфьево",
+      "city": "moscow",
+      "district": "Лианозово",
+      "logoUrl": "/sites/school-1416/logo.webp",
+      "latitude": 55.895203541,
+      "longitude": 37.581229479,
+      "directions": [
+        "Выберите корпус и откройте маршрут по его адресу.",
+        "Уточните вход и кабинет у организатора перед первым занятием."
+      ],
+      "entranceNote": "Кабинет 318. Порядок прохода уточните у BrainMaster.",
+      "photos": [
+        {
+          "url": "/sites/school-1416/novgorodskaya-12-sign.webp",
+          "alt": "Табличка у входа в корпус школы № 1416, Новгородская улица, 12"
+        }
+      ],
+      "listedOnSites": true,
+      "schoolScopeSlug": "school-1416"
     },
     {
       "slug": "school-1539-malomoskovskaya-7",
@@ -281,22 +307,6 @@
       ],
       "listedOnSites": true,
       "schoolScopeSlug": "school-37"
-    },
-    {
-      "preliminaryVenue": true,
-      "slug": "school-1416",
-      "name": "Школа № 1416 «Лианозово»",
-      "type": "school",
-      "address": "Корпус занятий уточняется",
-      "metro": "Алтуфьево",
-      "city": "moscow",
-      "district": "Лианозово",
-      "logoUrl": "/sites/school-1416/logo.webp",
-      "directions": [],
-      "contactNote": "Корпус и расписание занятий BrainMaster уточняются.",
-      "photos": [],
-      "listedOnSites": true,
-      "schoolScopeSlug": "school-1416"
     },
     {
       "slug": "school-937-marshala-zakharova-25",

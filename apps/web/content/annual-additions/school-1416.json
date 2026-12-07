@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "location": {
+    "id": "LOC-015",
+    "school": "Школа № 1416 «Лианозово»",
+    "address": "г. Москва, Новгородская ул., д. 12",
+    "metro": "Алтуфьево"
+  },
+  "groups": [
+    {
+      "cardId": "1108151",
+      "listingId": "2605377",
+      "groupCode": "К4387-26",
+      "title": "Группа 1. Любченко М.В. ул. Новгородская, д. 12",
+      "address": "г. Москва, Новгородская ул., д. 12",
+      "organization": "Государственное бюджетное общеобразовательное учреждение города Москвы \"Школа № 1416 \"Лианозово\"",
+      "teacher": "Ащаулов Артем Викторович",
+      "totalSeats": 12,
+      "freeSeats": 12,
+      "ageMin": 6,
+      "ageMax": 13,
+      "lessonPrice": 1000,
+      "coursePrice": 24000,
+      "courseStart": "2026-12-10",
+      "courseEnd": "2027-05-27",
+      "slots": [
+        {
+          "weekday": "Четверг",
+          "start": "13:45",
+          "end": "14:30"
+        }
+      ],
+      "status": "open",
+      "link": "https://www.mos.ru/pgu2/activity/card/1108151",
+      "locationId": "LOC-015",
+      "refreshedAt": "2026-12-07T07:17:03.437Z",
+      "admissionStart": "2026-12-07",
+      "admissionEnd": "2027-05-26"
+    },
+    {
+      "cardId": "1108153",
+      "listingId": "2605377",
+      "groupCode": "К4388-26",
+      "title": "Группа 2. Любченко М.В. ул. Новгородская, д. 12",
+      "address": "г. Москва, Новгородская ул., д. 12",
+      "organization": "Государственное бюджетное общеобразовательное учреждение города Москвы \"Школа № 1416 \"Лианозово\"",
+      "teacher": "Ащаулов Артем Викторович",
+      "totalSeats": 12,
+      "freeSeats": 12,
+      "ageMin": 6,
+      "ageMax": 13,
+      "lessonPrice": 1000,
+      "coursePrice": 24000,
+      "courseStart": "2026-12-10",
+      "courseEnd": "2027-05-27",
+      "slots": [
+        {
+          "weekday": "Четверг",
+          "start": "14:40",
+          "end": "15:25"
+        }
+      ],
+      "status": "open",
+      "link": "https://www.mos.ru/pgu2/activity/card/1108153",
+      "locationId": "LOC-015",
+      "refreshedAt": "2026-12-07T07:17:03.437Z",
+      "admissionStart": "2026-12-07",
+      "admissionEnd": "2027-05-26"
+    },
+    {
+      "cardId": "1108156",
+      "listingId": "2605377",
+      "groupCode": "К4389-26",
+      "title": "Группа 3. Любченко М.В. ул. Новгородская, д. 12",
+      "address": "г. Москва, Новгородская ул., д. 12",
+      "organization": "Государственное бюджетное общеобразовательное учреждение города Москвы \"Школа № 1416 \"Лианозово\"",
+      "teacher": "Ащаулов Артем Викторович",
+      "totalSeats": 12,
+      "freeSeats": 12,
+      "ageMin": 6,
+      "ageMax": 13,
+      "lessonPrice": 1000,
+      "coursePrice": 24000,
+      "courseStart": "2026-12-10",
+      "courseEnd": "2027-05-27",
+      "slots": [
+        {
+          "weekday": "Четверг",
+          "start": "15:35",
+          "end": "16:20"
+        }
+      ],
+      "status": "open",
+      "link": "https://www.mos.ru/pgu2/activity/card/1108156",
+      "locationId": "LOC-015",
+      "refreshedAt": "2026-12-07T07:17:03.437Z",
+      "admissionStart": "2026-12-07",
+      "admissionEnd": "2027-05-26"
+    },
+    {
+      "cardId": "1108157",
+      "listingId": "2605377",
+      "groupCode": "К4390-26",
+      "title": "Группа 4. Любченко М.В. ул. Новгородская, д. 12",
+      "address": "г. Москва, Новгородская ул., д. 12",
+      "organization": "Государственное бюджетное общеобразовательное учреждение города Москвы \"Школа № 1416 \"Лианозово\"",
+      "teacher": "Ащаулов Артем Викторович",
+      "totalSeats": 12,
+      "freeSeats": 12,
+      "ageMin": 6,
+      "ageMax": 13,
+      "lessonPrice": 1000,
+      "coursePrice": 24000,
+      "courseStart": "2026-12-10",
+      "courseEnd": "2027-05-27",
+      "slots": [
+        {
+          "weekday": "Четверг",
+          "start": "16:30",
+          "end": "17:15"
+        }
+      ],
+      "status": "open",
+      "link": "https://www.mos.ru/pgu2/activity/card/1108157",
+      "locationId": "LOC-015",
+      "refreshedAt": "2026-12-07T07:17:03.437Z",
+      "admissionStart": "2026-12-07",
+      "admissionEnd": "2027-05-26"
+    }
+  ]
+}

@@ -1,4 +1,3 @@
-import { School1416PreliminarySchedule } from "@/components/school-1416-preliminary-schedule";
 import {notFound} from 'next/navigation';
 import {UnifiedWizard} from './unified-wizard';
 import {loadQuestsShell,loadScheduleSnapshotGeneratedAt,loadVenues,loadWorlds} from '@/lib/content/load';
@@ -7,5 +6,5 @@ export async function wizardSchoolParams(){return getSchoolScopes(await loadVenu
 export async function WizardPage({params}:{params?:Promise<{school:string}>}){
  const [baseQuests,venues,worlds,initialSnapshotGeneratedAt,route]=await Promise.all([loadQuestsShell(),loadVenues(),loadWorlds(),loadScheduleSnapshotGeneratedAt(),params]);
  const school=route?resolveSchoolScope(venues,route.school):undefined;if(route&&!school)notFound();
- return <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-10">{school?.slug === "school-1416" && <School1416PreliminarySchedule />}<UnifiedWizard baseQuests={baseQuests} venues={venues} worlds={worlds} initialSnapshotGeneratedAt={initialSnapshotGeneratedAt} schoolSlug={school?.slug}/></main>;
+ return <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-10"><UnifiedWizard baseQuests={baseQuests} venues={venues} worlds={worlds} initialSnapshotGeneratedAt={initialSnapshotGeneratedAt} schoolSlug={school?.slug}/></main>;
 }

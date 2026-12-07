@@ -1,4 +1,4 @@
-function previousSource(source){return {...source,sourceSha256:'21002d7a9af5db12a2ab13032038b933d0b3bcedbd6b2f7cea40b0c772073a9d',groups:source.groups.filter(g=>!/^К538[4-7]-26$/.test(g.id))};}
+function previousSource(source){return {...source,sourceSha256:'21002d7a9af5db12a2ab13032038b933d0b3bcedbd6b2f7cea40b0c772073a9d',locations:source.locations.filter(l=>l.id!=='LOC-015'),groups:source.groups.filter(g=>!/^К(?:538[4-7]|438[7-9]|4390)-26$/.test(g.id))};}
 import fs from 'node:fs';import assert from 'node:assert/strict';import {test} from 'node:test';import {createRequire} from 'node:module';
 import {composeSchool1539,school1539Base,school1539Identities} from './lib/school-1539-source.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url)));

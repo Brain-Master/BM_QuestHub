@@ -1,4 +1,3 @@
-import { School1416PreliminarySchedule } from "@/components/school-1416-preliminary-schedule";
 import { MechvariumMothersSchedule } from "@/components/mechvarium-mothers-schedule";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -127,7 +126,15 @@ export default async function SchoolPage({ params }: Props) {
     worlds,
   })[0];
   if (!site) notFound();
-  if (school.slug === school1416.slug && site.shiftCount === 0) return <SchoolVenueDirectory />;
+  if (school.slug === school1416.slug) {
+    return <SchoolVenueDirectory schedule={
+      <Suspense fallback={null}>
+        <LiveAgenda embedded baseQuests={agendaQuests} venues={venues} worlds={worlds}
+          initialSnapshotGeneratedAt={initialSnapshotGeneratedAt} schoolSlug={school.slug}
+          schoolName={school.name} allAgendaHref="/agenda" sitesHref="/sites" hideCommunityPanel />
+      </Suspense>
+    } />;
+  }
 
   const mapSrc = buildYandexMapWidgetSrc({
     siteName: site.name,
@@ -487,7 +494,6 @@ export default async function SchoolPage({ params }: Props) {
         </div>
 
         {school.slug === "bm-base-moscow" && <MechvariumMothersSchedule />}
-        {school.slug === "school-1416" && <School1416PreliminarySchedule />}
 
         <Suspense fallback={null}>
           <LiveAgenda

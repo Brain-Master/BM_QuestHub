@@ -2,6 +2,21 @@
 type CampusProfile = {address:string; latitude?:number; longitude?:number; metro?:string; district?:string; mapUrl:string; photoUrl?:string; photoAlt?:string; photoSource?:string; entranceNote?:string; directions?:string[]; contactNote?:string};
 type SchoolProfile = {name:string; website?:string; telegram?:string; logoUrl:string; logoAlt?:string; description:string; verifiedAt:string; nameSource:string; preparing?:boolean; campuses:Record<string,CampusProfile>};
 export const schoolProfiles: Record<string,SchoolProfile> = {
+  "school-1416": {
+    name: "Школа № 1416 «Лианозово»", website: "https://sch1416sv.mskobr.ru/",
+    logoUrl: "/sites/school-1416/logo.webp",
+    description: "Четыре группы ШМИ-1 по четвергам на Новгородской улице, 12. Преподаватель — Любченко Марина Викторовна.",
+    verifiedAt: "2026-12-07", nameSource: "https://www.mos.ru/pgu2/activity/card/1108153",
+    campuses: { "school-1416": {
+      address: "Новгородская ул., 12", latitude: 55.895203541, longitude: 37.581229479,
+      metro: "Алтуфьево", district: "Лианозово",
+      mapUrl: "https://yandex.ru/maps/?pt=37.581229479,55.895203541&z=17&l=map",
+      photoUrl: "/sites/school-1416/novgorodskaya-12-sign.webp",
+      photoAlt: "Табличка у входа в корпус школы № 1416, Новгородская улица, 12",
+      photoSource: "https://sch1416sv.mskobr.ru/showAlbum/30079/40",
+      entranceNote: "Кабинет 318. Порядок прохода уточните у BrainMaster.",
+    }},
+  },
   "school-1539": {
     name:"ГБОУ города Москвы «Школа № 1539»",website:"https://gym1539sv.mskobr.ru/",
     logoUrl:"/sites/school-1539/malomoskovskaya-7-facade.jpg",logoAlt:"Фасад школы № 1539 на Маломосковской улице, 7",
