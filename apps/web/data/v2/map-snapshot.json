@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-07T07:17:03.437Z",
+  "generatedAt": "2026-12-16T00:00:00.000Z",
   "source": "annual-csv-integration",
   "integrity": {
-    "contentHash": "sha256:e06ed461d12a98ddeb5bf5336b936d80b2edba3a2e6f07a3b26e6313fcd0ebe8"
+    "contentHash": "sha256:d49955cfd60a2f2a6ce82f3c4d65f8d67e224c608b67f657d9a8618ba5b79eb1"
   },
   "venues": [
     {
@@ -307,6 +307,20 @@
       ],
       "listedOnSites": true,
       "schoolScopeSlug": "school-37"
+    },
+    {
+      "slug": "school-1539-staroalekseevskaya-1",
+      "name": "ГБОУ города Москвы «Школа № 1539»",
+      "type": "school",
+      "address": "Староалексеевская ул., 1",
+      "city": "moscow",
+      "district": "Алексеевский",
+      "logoUrl": "/icon.png",
+      "directions": [],
+      "entranceNote": "Кабинет и порядок прохода уточняются.",
+      "photos": [],
+      "listedOnSites": true,
+      "schoolScopeSlug": "school-1539"
     },
     {
       "slug": "school-937-marshala-zakharova-25",

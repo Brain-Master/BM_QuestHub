@@ -85,7 +85,9 @@ function eventToVenueOffer(event: EventV2): VenueOffer {
     const [y, m, d] = iso.split("-");
     return `${d}.${m}.${y}`;
   };
-  const dateRange = event.schedule.startDate ? `${fmt(event.schedule.startDate)} — ${fmt(event.schedule.endDate)}` : "Даты уточняются";
+  const dateRange = event.schedule.startDate
+    ? `${fmt(event.schedule.startDate)} — ${fmt(event.schedule.endDate)}`
+    : (event.preliminary ? event.presentation?.timelineLabel : undefined) ?? "Даты уточняются";
   const daySchedule = event.schedule.slots.map(s => s.label ?? (s.timeRange ? `${s.timeRange.start}–${s.timeRange.end}` : "Время уточняется")).join("; ") || `Ежедневно: ${startTime}–${endTime}`;
 
   return {

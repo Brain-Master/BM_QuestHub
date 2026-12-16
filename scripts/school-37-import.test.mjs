@@ -70,6 +70,10 @@ test('migration reruns are byte-idempotent and conflicting files reject before w
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   for(const rel of ['apps/web/content','apps/web/lib','apps/web/data','scripts/lib'])fs.cpSync(path.join(root,rel),path.join(dir,rel),{recursive:true});
   for(const rel of ['scripts/import-school-37.ts','scripts/integrate-year-schedule.ts','scripts/annual-publish-tier.mjs','apps/web/tsconfig.json'])fs.copyFileSync(path.join(root,rel),path.join(dir,rel));
+  // The historical fixture predates these preliminary registrations.
+  const preliminaryPath=path.join(dir,'apps/web/content/school-1539-staroalekseevskaya-preliminary.json');
+  const preliminary=JSON.parse(fs.readFileSync(preliminaryPath,'utf8'));
+  fs.writeFileSync(preliminaryPath,JSON.stringify({...preliminary,slots:[]}));
   // Historical migration fixture predates local-only groups; isolate that independent overlay.
   fs.writeFileSync(path.join(dir,'scripts/integrate-local-annual.ts'),'export const overlayLocalAnnual = x => x; export const localAnnualOffers = () => [];');
   fs.symlinkSync(path.join(root,'apps/web/node_modules'),path.join(dir,'apps/web/node_modules'),'dir');

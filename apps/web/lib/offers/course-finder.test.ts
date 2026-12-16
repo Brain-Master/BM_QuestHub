@@ -27,7 +27,7 @@ test("catalogue and site choices require actual nonarchived groups in exact camp
   assert.equal(filterCatalog(quests,venues,{school:"school-2044",format:"year"})[0].offers.length,16);
   assert.ok(filterCatalog(quests,venues,{status:"archived"}).length>0);
   const cards=buildSiteScopeCards({scopes:getSchoolScopes(venues),quests,venues,worlds:worldSchema.array().parse(catalog.worlds)});
-  assert.equal(cards.length,12);assert.equal(cards.filter(c=>c.courseSlugs.includes("shmi")).length,11);assert.equal(cards.reduce((sum,c)=>sum+c.shiftCount,0),96);
+  assert.equal(cards.length,12);assert.equal(cards.filter(c=>c.courseSlugs.includes("shmi")).length,11);assert.equal(cards.reduce((sum,c)=>sum+c.shiftCount,0),100);
   assert.equal(cards.reduce((sum,c)=>sum+c.campuses.filter(v=>v.slug.startsWith("autumn-")).length,0),1);
   assert.equal(filterCatalog(quests,venues,{format:"intensive"}).flatMap(q=>q.offers).length,9);
   assert.ok(cards.every(c=>c.shiftCount>0));
@@ -87,13 +87,13 @@ test("direct offer skips questions; numeric parameters are allowlisted", () => {
   const state = readFinderState(new URLSearchParams("age=-99&day=8&programme=shmi&level=2044"));
   assert.equal(state.age, "all"); assert.equal(state.day, "all"); assert.equal(state.level, "all");
 });
-test("87 current groups expand to 87 weekly slots; removed and replaced groups retain history", () => {
-  assert.equal(annual.length, 87);
+test("91 current groups expand to 91 weekly slots; removed and replaced groups retain history", () => {
+  assert.equal(annual.length, 91);
   const rows = groupFinderWeek(annual).flatMap(day => day.rows);
-  assert.equal(rows.length, 87); assert.equal(new Set(rows.map(row => row.item.offer.id)).size, 87);
-  assert.equal(new Set(rows.map(row => row.key)).size, 87);
+  assert.equal(rows.length, 91); assert.equal(new Set(rows.map(row => row.item.offer.id)).size, 91);
+  assert.equal(new Set(rows.map(row => row.key)).size, 91);
   assert.deepEqual(rows.filter(row => row.item.offer.id === "year:К1981-26").map(row => row.key.split(":").slice(2, 3)[0]), []);
-  assert.equal(new Set(annual.map(item => item.venue.slug)).size, 15);
+  assert.equal(new Set(annual.map(item => item.venue.slug)).size, 16);
   const registry=JSON.parse(fs.readFileSync('content/annual-mos-refresh.generated.json','utf8')) as {groups:Record<string,{status:string}>};
   assert.deepEqual(annual.filter(item => item.offer.annual?.admission === "closed").map(item=>item.offer.id).sort(),
     Object.entries(registry.groups).filter(([,g])=>g.status==='closed').map(([id])=>`year:${id}`).sort());
@@ -104,7 +104,7 @@ test("canonical programme registry includes empty programmes; study years never 
   for (const programme of ["projects", "it-academy", "olympiad-league"]) assert.equal(items.filter(item => finderItemMatches(item, { ...all, programme })).length, 0);
   // Owner confirms all 16 current school2044 groups are first year; exact mos cards
   // explicitly supply the ten school1383 years. Owner confirmed1212/937; the withdrawn875 ambiguous group is excluded.
-  assert.deepEqual([1, 2, 3, null].map(year => annual.filter(item => itemStudyYear(item) === year).length), [63, 20, 4, 0]);
+  assert.deepEqual([1, 2, 3, null].map(year => annual.filter(item => itemStudyYear(item) === year).length), [67, 20, 4, 0]);
   assert.ok(annual.filter(item=>item.venue.schoolScopeSlug==='school-2044').every(item=>itemStudyYear(item)===1));
   assert.deepEqual(annual.filter(item=>itemStudyYear(item)===3).map(item=>item.offer.id).sort(),['year:К2376-26','year:К2380-26','year:К3126-26','year:К3127-26']);
 });
@@ -165,4 +165,21 @@ test('wizard defaults roundtrip catalogue escape and exact campus interest',()=>
  assert.deepEqual(readFinderState(new URLSearchParams(finderQuery(state,school,venue,false,true)),school,venue,false,true),state);
  }
  }
+});
+
+test("1539 Thursday groups keep their own campus, age filter and preliminary booking", () => {
+  const venue = "school-1539-staroalekseevskaya-1";
+  const state = { ...all, school: "school-1539", venue, programme: "shmi", level: "1", day: "4" };
+  const rows = items.filter(item => finderItemMatches(item, { ...state, age: "13" }));
+  assert.deepEqual(rows.map(item => [item.offer.startTime, item.offer.endTime]), [
+    ["14:30", "15:15"], ["15:30", "16:15"], ["16:30", "17:15"], ["17:30", "18:15"],
+  ]);
+  assert.equal(items.filter(item => finderItemMatches(item, { ...state, age: "14" })).length, 0);
+  for (const item of rows) {
+    assert.equal(item.teacherName, "Мартынова Анна Александровна");
+    assert.equal(item.timelineDateLabel, "Начало 24.12.2026");
+    assert.equal(item.bookingMode.kind, "waitlist");
+    assert.equal(item.capacity, null);
+    assert.equal(item.offer.mosBookingUrl, null);
+  }
 });

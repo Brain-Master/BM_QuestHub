@@ -121,7 +121,7 @@ test("V1/V2 round trip preserves all weekly slots and dated metadata", () => {
     const restored = roundTrip.offersByQuest.shmi.find(o=>o.id===original.id);
     assert.deepEqual(restored?.weeklySlots,original.weeklySlots);
     assert.deepEqual(restored?.annual,original.annual);
-    assert.equal(v2.events.find(e=>e.id===original.id)?.registration.allowBooking,original.annual?.admission!=="closed");
+    assert.equal(v2.events.find(e=>e.id===original.id)?.registration.allowBooking,!original.preliminary && original.annual?.admission!=="closed");
   }
 });
 

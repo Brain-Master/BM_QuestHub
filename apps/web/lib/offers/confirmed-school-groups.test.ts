@@ -59,7 +59,7 @@ test('finder exposes correct school/year/age facets and hides wrong campuses',()
 test('delayed old or incomplete annual snapshot cannot erase confirmed additions',()=>{
  const old=parseOffersSnapshot(read('../../scripts/fixtures/annual-69-before-1517/offers.json'));
  for(const incoming of [old,{...snapshot,offersByQuest:{...snapshot.offersByQuest,shmi:snapshot.offersByQuest.shmi.slice(1)}}]){
-  assert.deepEqual(mergeOffersIntoQuests(quests,incoming).find(q=>q.slug==='shmi')!.offers,snapshot.offersByQuest.shmi);
+  assert.deepEqual(mergeOffersIntoQuests(quests,incoming).find(q=>q.slug==='shmi')!.offers.filter(o=>!o.preliminary),snapshot.offersByQuest.shmi.filter(o=>!o.preliminary));
  }
  const fresh=structuredClone(snapshot),o=fresh.offersByQuest.shmi.find(o=>o.id==='year:К4609-26')!;
  o.annual!.refreshedAt='2026-09-24T12:00:00.000Z';o.annual!.freeSeats=13;

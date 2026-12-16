@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T07:17:03.437Z",
+  "generatedAt": "2026-12-16T00:00:00.000Z",
   "source": "annual-csv-integration",
   "offersByQuest": {
     "mekhvarium-laboratoriya-kineticheskih-monstrov": [
@@ -9231,6 +9231,190 @@
               "type": "Годовая группа",
               "time": "Четверг: 16:30–17:15",
               "priceLabel": "1000 ₽ / занятие"
+            }
+          ]
+        }
+      },
+      {
+        "preliminary": true,
+        "weeklySlots": [
+          {
+            "weekday": "Четверг",
+            "start": "14:30",
+            "end": "15:15"
+          }
+        ],
+        "id": "preliminary:school-1539-staroalekseevskaya-1:shmi1:thu-1430",
+        "venueSlug": "school-1539-staroalekseevskaya-1",
+        "shiftLabel": "ШМИ-1 · 1-й год",
+        "startDate": "",
+        "endDate": "",
+        "startTime": "14:30",
+        "endTime": "15:15",
+        "dateRange": "Начало 24.12.2026",
+        "daySchedule": "Четверг 14:30–15:15",
+        "priceLabel": "1 000 ₽ за занятие",
+        "mosBookingUrl": null,
+        "sheetStatus": "Скоро старт",
+        "scheduleCard": {
+          "displayTitle": "ШМИ-1 · 1-й год",
+          "description": "Электроника, 3D-моделирование, робототехника и программирование. Одно занятие в неделю, 45 минут.",
+          "teacherName": "Мартынова Анна Александровна",
+          "tags": [],
+          "timelineDate": "Начало 24.12.2026",
+          "shortDate": "Начало 24.12.2026",
+          "ageLabel": "6–13 лет · 1–6 классы",
+          "status": "Скоро старт",
+          "isArchived": false,
+          "allowWaitlistWhenSoldOut": false,
+          "registrationChannel": "brainmaster",
+          "allowPreliminaryRegistration": true,
+          "variants": [
+            {
+              "id": "preliminary:school-1539-staroalekseevskaya-1:shmi1:thu-1430:main",
+              "type": "Годовая группа",
+              "time": "14:30–15:15",
+              "priceLabel": "1 000 ₽ за занятие",
+              "note": "В группе до 12 человек. Кабинет, дату окончания и полную стоимость курса уточняем.",
+              "ageLabel": "6–13 лет · 1–6 классы"
+            }
+          ]
+        }
+      },
+      {
+        "preliminary": true,
+        "weeklySlots": [
+          {
+            "weekday": "Четверг",
+            "start": "15:30",
+            "end": "16:15"
+          }
+        ],
+        "id": "preliminary:school-1539-staroalekseevskaya-1:shmi1:thu-1530",
+        "venueSlug": "school-1539-staroalekseevskaya-1",
+        "shiftLabel": "ШМИ-1 · 1-й год",
+        "startDate": "",
+        "endDate": "",
+        "startTime": "15:30",
+        "endTime": "16:15",
+        "dateRange": "Начало 24.12.2026",
+        "daySchedule": "Четверг 15:30–16:15",
+        "priceLabel": "1 000 ₽ за занятие",
+        "mosBookingUrl": null,
+        "sheetStatus": "Скоро старт",
+        "scheduleCard": {
+          "displayTitle": "ШМИ-1 · 1-й год",
+          "description": "Электроника, 3D-моделирование, робототехника и программирование. Одно занятие в неделю, 45 минут.",
+          "teacherName": "Мартынова Анна Александровна",
+          "tags": [],
+          "timelineDate": "Начало 24.12.2026",
+          "shortDate": "Начало 24.12.2026",
+          "ageLabel": "6–13 лет · 1–6 классы",
+          "status": "Скоро старт",
+          "isArchived": false,
+          "allowWaitlistWhenSoldOut": false,
+          "registrationChannel": "brainmaster",
+          "allowPreliminaryRegistration": true,
+          "variants": [
+            {
+              "id": "preliminary:school-1539-staroalekseevskaya-1:shmi1:thu-1530:main",
+              "type": "Годовая группа",
+              "time": "15:30–16:15",
+              "priceLabel": "1 000 ₽ за занятие",
+              "note": "В группе до 12 человек. Кабинет, дату окончания и полную стоимость курса уточняем.",
+              "ageLabel": "6–13 лет · 1–6 классы"
+            }
+          ]
+        }
+      },
+      {
+        "preliminary": true,
+        "weeklySlots": [
+          {
+            "weekday": "Четверг",
+            "start": "16:30",
+            "end": "17:15"
+          }
+        ],
+        "id": "preliminary:school-1539-staroalekseevskaya-1:shmi1:thu-1630",
+        "venueSlug": "school-1539-staroalekseevskaya-1",
+        "shiftLabel": "ШМИ-1 · 1-й год",
+        "startDate": "",
+        "endDate": "",
+        "startTime": "16:30",
+        "endTime": "17:15",
+        "dateRange": "Начало 24.12.2026",
+        "daySchedule": "Четверг 16:30–17:15",
+        "priceLabel": "1 000 ₽ за занятие",
+        "mosBookingUrl": null,
+        "sheetStatus": "Скоро старт",
+        "scheduleCard": {
+          "displayTitle": "ШМИ-1 · 1-й год",
+          "description": "Электроника, 3D-моделирование, робототехника и программирование. Одно занятие в неделю, 45 минут.",
+          "teacherName": "Мартынова Анна Александровна",
+          "tags": [],
+          "timelineDate": "Начало 24.12.2026",
+          "shortDate": "Начало 24.12.2026",
+          "ageLabel": "6–13 лет · 1–6 классы",
+          "status": "Скоро старт",
+          "isArchived": false,
+          "allowWaitlistWhenSoldOut": false,
+          "registrationChannel": "brainmaster",
+          "allowPreliminaryRegistration": true,
+          "variants": [
+            {
+              "id": "preliminary:school-1539-staroalekseevskaya-1:shmi1:thu-1630:main",
+              "type": "Годовая группа",
+              "time": "16:30–17:15",
+              "priceLabel": "1 000 ₽ за занятие",
+              "note": "В группе до 12 человек. Кабинет, дату окончания и полную стоимость курса уточняем.",
+              "ageLabel": "6–13 лет · 1–6 классы"
+            }
+          ]
+        }
+      },
+      {
+        "preliminary": true,
+        "weeklySlots": [
+          {
+            "weekday": "Четверг",
+            "start": "17:30",
+            "end": "18:15"
+          }
+        ],
+        "id": "preliminary:school-1539-staroalekseevskaya-1:shmi1:thu-1730",
+        "venueSlug": "school-1539-staroalekseevskaya-1",
+        "shiftLabel": "ШМИ-1 · 1-й год",
+        "startDate": "",
+        "endDate": "",
+        "startTime": "17:30",
+        "endTime": "18:15",
+        "dateRange": "Начало 24.12.2026",
+        "daySchedule": "Четверг 17:30–18:15",
+        "priceLabel": "1 000 ₽ за занятие",
+        "mosBookingUrl": null,
+        "sheetStatus": "Скоро старт",
+        "scheduleCard": {
+          "displayTitle": "ШМИ-1 · 1-й год",
+          "description": "Электроника, 3D-моделирование, робототехника и программирование. Одно занятие в неделю, 45 минут.",
+          "teacherName": "Мартынова Анна Александровна",
+          "tags": [],
+          "timelineDate": "Начало 24.12.2026",
+          "shortDate": "Начало 24.12.2026",
+          "ageLabel": "6–13 лет · 1–6 классы",
+          "status": "Скоро старт",
+          "isArchived": false,
+          "allowWaitlistWhenSoldOut": false,
+          "registrationChannel": "brainmaster",
+          "allowPreliminaryRegistration": true,
+          "variants": [
+            {
+              "id": "preliminary:school-1539-staroalekseevskaya-1:shmi1:thu-1730:main",
+              "type": "Годовая группа",
+              "time": "17:30–18:15",
+              "priceLabel": "1 000 ₽ за занятие",
+              "note": "В группе до 12 человек. Кабинет, дату окончания и полную стоимость курса уточняем.",
+              "ageLabel": "6–13 лет · 1–6 классы"
             }
           ]
         }
