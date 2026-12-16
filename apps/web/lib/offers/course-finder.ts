@@ -92,11 +92,13 @@ export function itemSchool(item: ScheduleBoardItem): string {
 export function itemStudyYear(item: ScheduleBoardItem): number | null {
   if (item.quest.slug !== "shmi") return null;
   if(item.offer.localAnnual)return item.offer.localAnnual.studyYear;
-  return annualProgrammeName(item.offer.annual?.sourceTitle ?? "", item.offer.annual?.studyYear).studyYear;
+  const title = item.offer.annual?.sourceTitle ?? (item.offer.preliminary ? item.displayTitle : "");
+  return annualProgrammeName(title, item.offer.annual?.studyYear).studyYear;
 }
 
 export function finderAgeLabel(item: ScheduleBoardItem): string {
   if(item.offer.localAnnual)return item.offer.localAnnual.audienceLabel;
+  if (item.offer.preliminary && item.offer.scheduleCard?.ageLabel) return item.offer.scheduleCard.ageLabel;
   if (item.offer.annual?.audienceLabel) return item.offer.annual.audienceLabel;
   const min = item.offer.annual?.ageMin, max = item.offer.annual?.ageMax;
   if (min != null && max != null) return min === max ? `${min} лет` : `${min}–${max} лет`;
@@ -116,6 +118,10 @@ export function finderItemMatches(item: ScheduleBoardItem, state: FinderState, i
   if (state.age !== "all" && metadata) {
     if (metadata.ageMin !== null && age < metadata.ageMin) return false;
     if (metadata.ageMax !== null && age > metadata.ageMax) return false;
+  }
+  if (state.age !== "all" && item.offer.preliminary) {
+    const range = finderAgeLabel(item).match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})\s*лет/u);
+    if (range && (age < Number(range[1]) || age > Number(range[2]))) return false;
   }
   if (state.day !== "all" && !item.offer.weeklySlots?.some(slot => slot.weekday === weekdays[Number(state.day) - 1])) return false;
   return true;

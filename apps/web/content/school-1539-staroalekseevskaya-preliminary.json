@@ -1,0 +1,18 @@
+{
+  "reviewedOn": "2026-12-16",
+  "schoolSlug": "school-1539",
+  "venueSlug": "school-1539-staroalekseevskaya-1",
+  "address": "Староалексеевская ул., 1",
+  "teacher": "Мартынова Анна Александровна",
+  "firstLesson": "2026-12-24",
+  "weekday": "Четверг",
+  "ageLabel": "6–13 лет · 1–6 классы",
+  "lessonPrice": 1000,
+  "capacity": 12,
+  "slots": [
+    { "start": "14:30", "end": "15:15" },
+    { "start": "15:30", "end": "16:15" },
+    { "start": "16:30", "end": "17:15" },
+    { "start": "17:30", "end": "18:15" }
+  ]
+}

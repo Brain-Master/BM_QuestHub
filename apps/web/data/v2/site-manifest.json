@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-07T07:17:03.437Z",
+  "generatedAt": "2026-12-16T00:00:00.000Z",
   "source": "annual-csv-integration",
   "snapshots": {
     "site": {
@@ -15,7 +15,7 @@
     },
     "map": {
       "path": "data/v2/map-snapshot.json",
-      "contentHash": "sha256:e06ed461d12a98ddeb5bf5336b936d80b2edba3a2e6f07a3b26e6313fcd0ebe8"
+      "contentHash": "sha256:d49955cfd60a2f2a6ce82f3c4d65f8d67e224c608b67f657d9a8618ba5b79eb1"
     }
   }
 }

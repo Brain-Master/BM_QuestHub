@@ -1,6 +1,7 @@
 import school1416Source from "../apps/web/content/annual-additions/school-1416.json";
 import school1539Tuesday from '../apps/web/content/annual-additions/school-1539-tuesday.json';
 import { overlayLocalAnnual, localAnnualOffers } from "./integrate-local-annual";
+import { preliminary1539Offers, preliminary1539ReviewedAt, preliminary1539Venue } from "./lib/school-1539-preliminary";
 /** Local-only, idempotent annual overlay. Never reads credentials or publishes. */
 import fs from "node:fs";
 import path from "node:path";
@@ -79,6 +80,10 @@ if (refresh) {
   }
 } else if ((offers.offersByQuest.shmi ?? []).some((o:{annual?:{refreshedAt?:string}})=>o.annual?.refreshedAt)) throw Error('Missing live registry for refreshed annual source');
 const generatedAt = Object.values(refresh?.groups ?? {}).reduce((latest,g)=>g.refreshedAt > latest ? g.refreshedAt : latest, `${source.asOf}T00:00:00.000Z`);
+const preliminaryOffers = preliminary1539Offers();
+const scheduleGeneratedAt = preliminaryOffers.length
+  ? annualOverlayTimestamp(generatedAt, preliminary1539ReviewedAt)
+  : generatedAt;
 const meta = { version: 2 as const, generatedAt, source: "annual-csv-integration" };
 const originalOffers = structuredClone(offers.offersByQuest);
 const originals = { worlds: structuredClone(catalog.worlds), courses: structuredClone(catalog.courses), venues: structuredClone(map.venues) };
@@ -119,6 +124,14 @@ for (const campus of reviewedStandaloneVenues) {
     ...reviewedCampusProfile(campus.schoolScopeSlug,campus.slug),
   }));
 }
+if (preliminaryOffers.length) {
+  const campus = preliminary1539Venue();
+  const previous = map.venues.find((venue: { slug: string }) => venue.slug === campus.slug);
+  if (previous && (previous.schoolScopeSlug !== campus.schoolScopeSlug || previous.address !== campus.address)) {
+    throw Error(`Preliminary venue identity mismatch: ${campus.slug}`);
+  }
+  venues.push(venueSchema.parse({ ...campus, ...previous }));
+}
 // Reviewed profiles own only explicitly returned presentation/location fields.
 // Existing IDs, routing, colours and unrelated source facts are retained.
 for (const original of map.venues) {
@@ -134,7 +147,7 @@ const world = worldSchema.parse(annualWorld);
 const catalogBody = { worlds: replaceOwned(catalog.worlds, [world]), courses: replaceOwned(catalog.courses, courses) };
 const mapBody = { venues: replaceOwned(map.venues, venues) };
 const catalogOut = { ...catalog, ...meta, generatedAt: annualOverlayTimestamp(catalog.generatedAt, generatedAt), ...catalogBody, integrity: { contentHash: hash(catalogBody) } };
-const mapOut = { ...map, ...meta, generatedAt: annualOverlayTimestamp(map.generatedAt, generatedAt), ...mapBody, integrity: { contentHash: hash(mapBody) } };
+const mapOut = { ...map, ...meta, generatedAt: annualOverlayTimestamp(map.generatedAt, scheduleGeneratedAt), ...mapBody, integrity: { contentHash: hash(mapBody) } };
 const annualOffers = source.groups.map(original => {
   const live = refresh?.groups[original.id];
   const location = annualLocations.find(l => l.sourceId === original.locationId);
@@ -177,7 +190,7 @@ const annualOffers = source.groups.map(original => {
       variants: [{ id: `year:${g.id}:main`, type: "Годовая группа", time: weekly, priceLabel: price }] },
   });
 });
-const ownedOfferIds = new Set([...annualOffers.map(o => o.id), 'year:К2213-26']);
+const ownedOfferIds = new Set([...annualOffers.map(o => o.id), ...preliminaryOffers.map(o => o.id), 'year:К2213-26']);
 for (const offer of offers.offersByQuest.shmi ?? []) {
   if (!ownedOfferIds.has(offer.id)) continue;
   const incoming = offer.annual;
@@ -187,8 +200,8 @@ for (const offer of offers.offersByQuest.shmi ?? []) {
 }
 for(const row of localAnnualOffers())ownedOfferIds.add(row.id);
 const retainedShmi = (offers.offersByQuest.shmi ?? []).filter((o: { id: string }) => !ownedOfferIds.has(o.id));
-const offersOut = overlayLocalAnnual({ ...offers, generatedAt: annualOverlayTimestamp(offers.generatedAt, generatedAt), source: "annual-csv-integration", offersByQuest: { ...offers.offersByQuest, shmi: [...retainedShmi, ...annualOffers] } });
-const manifestOut = { ...manifest, ...meta, generatedAt: annualOverlayTimestamp(manifest.generatedAt, generatedAt), snapshots: { ...manifest.snapshots,
+const offersOut = overlayLocalAnnual({ ...offers, generatedAt: annualOverlayTimestamp(offers.generatedAt, scheduleGeneratedAt), source: "annual-csv-integration", offersByQuest: { ...offers.offersByQuest, shmi: [...retainedShmi, ...annualOffers, ...preliminaryOffers] } });
+const manifestOut = { ...manifest, ...meta, generatedAt: annualOverlayTimestamp(manifest.generatedAt, scheduleGeneratedAt), snapshots: { ...manifest.snapshots,
   catalog: { path: "data/v2/catalog-snapshot.json", contentHash: catalogOut.integrity.contentHash },
   map: { path: "data/v2/map-snapshot.json", contentHash: mapOut.integrity.contentHash },
   schedule: { path: "data/offers-snapshot.json" },

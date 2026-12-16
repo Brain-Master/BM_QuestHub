@@ -18,8 +18,8 @@ test('school1539 contains eight exact groups, owner teacher, source identities a
  assert.equal(registry.expectedGroups,106);assert.equal(all.reduce((n,o)=>n+(o.annual?.legacyReservation?.places??0),0),51);
  assert.equal(reviewedTeacher('school-1539',1,'UNKNOWN'),undefined);assert.equal(reviewedStudyYear('school-1539','UNKNOWN'),undefined);
 });
-test('school1539 exact campus photo, map and public profile are present without adding another school building',()=>{
- const venues=read('data/v2/map-snapshot.json').venues.filter((v:Venue)=>v.schoolScopeSlug==='school-1539');assert.equal(venues.length,1);const v=venues[0];assert.equal(v.address,'Маломосковская ул., 7');assert.equal(v.latitude,55.813850);assert.equal(v.longitude,37.644522);assert.equal(v.metro,'Алексеевская');assert.equal(v.photos.length,1);assert.equal(v.listedOnSites,true);assert.ok(fs.existsSync(new URL('../../public'+v.photos[0].url,import.meta.url)));const p=getSchoolProfile('school-1539');assert.equal(p.website,'https://gym1539sv.mskobr.ru/');assert.equal(Object.keys(p.campuses).length,1);
+test('school1539 keeps the existing campus profile and adds the Starоalekseevskaya campus',()=>{
+ const venues=read('data/v2/map-snapshot.json').venues.filter((v:Venue)=>v.schoolScopeSlug==='school-1539');assert.equal(venues.length,2);const v=venues.find((campus:Venue)=>campus.slug==='school-1539-malomoskovskaya-7');assert.equal(v.address,'Маломосковская ул., 7');assert.equal(v.latitude,55.813850);assert.equal(v.longitude,37.644522);assert.equal(v.metro,'Алексеевская');assert.equal(v.photos.length,1);assert.equal(v.listedOnSites,true);assert.ok(fs.existsSync(new URL('../../public'+v.photos[0].url,import.meta.url)));const p=getSchoolProfile('school-1539');assert.equal(p.website,'https://gym1539sv.mskobr.ru/');assert.equal(Object.keys(p.campuses).length,1);
 });
 
 test('four Tuesday groups match MOS links, slots and the confirmed teacher',()=>{

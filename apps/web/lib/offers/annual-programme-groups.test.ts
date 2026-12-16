@@ -11,15 +11,15 @@ const catalog=read("data/v2/catalog-snapshot.json");
 const offers=parseOffersSnapshot(read("data/offers-snapshot.json"));
 const quests=questSchema.array().parse(catalog.courses.map((q:{slug:string})=>({...q,offers:offers.offersByQuest[q.slug]??[]})));
 const items=buildAgendaItems({quests,venues:venueSchema.array().parse(read("data/v2/map-snapshot.json").venues),worlds:worldSchema.array().parse(catalog.worlds)}).map(i=>buildScheduleBoardItem(i,undefined,new Date("2026-09-09")));
-test("school source names collapse into one programme, not 106 course cards",()=>{
+test("school source names collapse into one programme, with its campus groups",()=>{
  const groups=groupAnnualProgrammes(items);
  assert.equal(groups.length,1);assert.equal(groups[0].slug,"shmi");
  assert.equal(groups[0].title,"Школа Молодого IT-Инженера");
- assert.equal(groups[0].campuses.length,15);
+ assert.equal(groups[0].campuses.length,16);
  const rows=groups.flatMap(g=>g.campuses.flatMap(c=>c.items));
- assert.equal(rows.length,108);assert.equal(new Set(rows.map(r=>r.offer.id)).size,108);
- assert.equal(rows.flatMap(r=>r.offer.weeklySlots??[]).length,108);
- for(const r of rows){if(r.offer.localAnnual)assert.equal(r.offer.mosBookingUrl,null);else assert.ok(r.offer.mosBookingUrl);assert.equal(r.programFilterLabel,"Школа Молодого IT-Инженера");assert.ok(!r.displayTitle.includes("(платно)"));}
+ assert.equal(rows.length,112);assert.equal(new Set(rows.map(r=>r.offer.id)).size,112);
+ assert.equal(rows.flatMap(r=>r.offer.weeklySlots??[]).length,112);
+ for(const r of rows){if(r.offer.localAnnual || r.offer.preliminary)assert.equal(r.offer.mosBookingUrl,null);else assert.ok(r.offer.mosBookingUrl);assert.equal(r.programFilterLabel,"Школа Молодого IT-Инженера");assert.ok(!r.displayTitle.includes("(платно)"));}
 });
 test("four canonical programmes remain distinct even with identical presentation titles",()=>{
  const original=items.find(i=>i.quest.slug==="shmi");assert.ok(original);
